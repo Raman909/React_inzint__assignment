@@ -69,7 +69,7 @@ const usersSlice = createSlice({
         total: 0,
         loading: false,
         error: null,
-        // For pagination tracking if needed in state, primarily strictly controlled by URL/Container
+       
     },
     reducers: {
         clearSelectedUser: (state) => {
@@ -78,7 +78,7 @@ const usersSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            // Fetch Users
+            
             .addCase(fetchUsers.pending, (state) => {
                 state.loading = true;
                 state.error = null;
@@ -137,10 +137,7 @@ const usersSlice = createSlice({
             })
             // Delete User
             .addCase(deleteUser.pending, (state) => {
-                // Optimistic update could happen here for immediate UI feedback
-                // But for 'loading' state showing, we wait.
-                // If we want optimistic, we remove it from list immediately, 
-                // then if rejected we put it back.
+                
                 state.loading = true;
             })
             .addCase(deleteUser.fulfilled, (state, action) => {

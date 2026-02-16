@@ -1,15 +1,11 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { authService } from '../../services/api';
 
-// Async thunk for login
 export const login = createAsyncThunk(
     'auth/login',
     async (credentials, { rejectWithValue }) => {
         try {
-            // Simulate API call
-            // In a real app, this would be await authService.login(credentials);
-            // For this assignment, we'll manually simulate the delay and response here 
-            // or use the service I defined.
+           
             const response = await new Promise((resolve, reject) => {
                 setTimeout(() => {
                     if (credentials.email) {
